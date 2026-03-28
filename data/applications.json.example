@@ -1,0 +1,17 @@
+[
+  {
+    "id": "example-uuid",
+    "company": "示例公司",
+    "position": "后端开发实习生",
+    "url": "https://example.com/job",
+    "salary": "200-300/天",
+    "status": "已投递",
+    "applyDate": "2024-01-15",
+    "interviews": [
+      { "round": "一面", "date": "2024-01-20", "note": "在线面试" }
+    ],
+    "note": "内推",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  }
+]
