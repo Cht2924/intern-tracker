@@ -1,0 +1,2 @@
+# Mark frontend as vendored — Python is the primary project language
+frontend/* linguist-vendored
