@@ -8,12 +8,26 @@ frontend/dist/
 
 # Data (personal)
 data/*.json
+data/uploads/
 !data/applications.json.example
+
+# Debug exports
+data/export-debug-*.png
 
 # IDE
 .vscode/
 .idea/
 
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Claude Code
+.claude/
+
 # OS
 .DS_Store
 Thumbs.db
+

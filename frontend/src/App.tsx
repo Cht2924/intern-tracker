@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import ResumeBuilder, { ResumeExportPage } from './components/ResumeBuilder'
 
 // Types
 interface Interview {
@@ -289,8 +290,8 @@ function ApplicationCard({ application, onEdit, onDelete }: ApplicationCardProps
   )
 }
 
-// Main App Component
-export default function App() {
+// ApplicationTracker Component
+function ApplicationTracker() {
   const [applications, setApplications] = useState<Application[]>([])
   const [filter, setFilter] = useState<StatusFilter>('全部')
   const [showForm, setShowForm] = useState(false)
@@ -353,12 +354,7 @@ export default function App() {
   }
 
   return (
-    <div className="container">
-      <header>
-        <h1>实习投递追踪</h1>
-        <p>记录你的求职旅程</p>
-      </header>
-
+    <div className="application-tracker">
       <div className="toolbar">
         <div className="filter-bar">
           {STATUS_OPTIONS.map(status => (
@@ -416,4 +412,50 @@ export default function App() {
       )}
     </div>
   )
+}
+
+// Main App Component
+type Tab = 'applications' | 'resumes'
+
+function MainApp() {
+  const [activeTab, setActiveTab] = useState<Tab>('applications')
+
+  return (
+    <div className="container">
+      <header>
+        <h1>实习投递追踪</h1>
+        <p>记录你的求职旅程</p>
+      </header>
+
+      <nav className="tab-nav">
+        <button
+          className={`tab-btn ${activeTab === 'applications' ? 'active' : ''}`}
+          onClick={() => setActiveTab('applications')}
+        >
+          投递追踪
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'resumes' ? 'active' : ''}`}
+          onClick={() => setActiveTab('resumes')}
+        >
+          简历制作
+        </button>
+      </nav>
+
+      {activeTab === 'applications' ? (
+        <ApplicationTracker />
+      ) : (
+        <ResumeBuilder />
+      )}
+    </div>
+  )
+}
+
+export default function App() {
+  const exportPathMatch = /^\/resume-export\/([^/]+)$/.exec(window.location.pathname)
+  if (exportPathMatch) {
+    return <ResumeExportPage resumeId={decodeURIComponent(exportPathMatch[1])} />
+  }
+
+  return <MainApp />
 }
